@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #080c10;
+  --surface: #0f1419;
+  --border: #1e2730;
+  --muted: #4a5568;
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --green: #10b981;
+  --green-dim: #064e3b;
+  --red: #ef4444;
+  --yellow: #f59e0b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Berkeley Mono', 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  font-size: 14px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.15s;
+}
+.btn:hover { opacity: 0.85; }
+.btn-primary { background: var(--green); color: #000; }
+.btn-ghost { background: var(--border); color: var(--text); }
+.btn-danger { background: #450a0a; color: var(--red); border: 1px solid #7f1d1d; }
+
+input, select, textarea {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 12px;
+  width: 100%;
+  outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--green); }
+
+.badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.badge-green { background: var(--green-dim); color: var(--green); }
+.badge-gray  { background: #1e2730; color: var(--text-dim); }
+.badge-red   { background: #450a0a; color: var(--red); }
+.badge-yellow{ background: #451a03; color: var(--yellow); }
+
+.mono { font-family: inherit; }
+.truncate-hash { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: agentport-gateway
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: node dist/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DB_PATH
+        value: /data/agentport.db
+      - key: ADMIN_SECRET
+        generateValue: true
+      - key: REGISTRY_URL
+        value: https://website-trainstation-5343s-projects.vercel.app
+      - key: REGISTRY_SECRET
+        value: agentport-registry-secret-v1
+      - key: GATEWAY_PUBLIC_URL
+        fromService:
+          name: agentport-gateway
+          type: web
+          property: host
+    disk:
+      name: agentport-data
+      mountPath: /data
+      sizeGB: 1

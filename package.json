@@ -1,0 +1,15 @@
+{
+  "name": "agentport",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "concurrently \"pnpm --filter gateway dev\" \"pnpm --filter dashboard dev\"",
+    "build": "pnpm --filter gateway build && pnpm --filter dashboard build",
+    "gateway": "pnpm --filter gateway dev",
+    "dashboard": "pnpm --filter dashboard dev"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.0"
+  }
+}
